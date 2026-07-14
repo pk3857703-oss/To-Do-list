@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background: #4e4e4e;
+    }
+    input{
+        background: #000;
+        /* text-decoration: none; */
+        border: none;
+        width: 15rem;
+        height: 2rem;
+        text-align: center;
+        color: #ffffff;
+
+    }  
+    input:hover{
+        background: #ffffff;
+        color: #000;
+        font-size: larger;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    ul{ width: auto;
+        height: auto;
+        font-size: 2rem;
+        background: #000000;
+        transition: all .3s ease;
+
+    }
+    ul:hover{
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgb(0, 0, 0);
+        width: auto;
+        height: auto;
+    }
+    li{ 
+        
+        color: rgb(255, 255, 255);
+    }
+    span{
+        background: #ff0000;
+        color: #4e4e4e;
+        
+    }
+</style>
+<body>
+ 
+    <div>
+        <input type="text" name="" id="input" placeholder="Enter List">
+        <button id="input-btn" onclick ="addtasks()">Click</button>
+        <ul id="taskList"></ul>
+    </div>
+
+
+    
+</body><script>
+const tasksInput = document.getElementById("input");
+const taskList = document.getElementById("taskList");
+
+function addtasks() {
+    let tasks = tasksInput.value.trim();
+    if (tasks === "") return;
+
+    let li = document.createElement("li");
+    li.innerHTML = `${tasks} <span onclick="delTask(this)">Delete</span>`;
+
+    taskList.appendChild(li);
+    saveTasks();
+    tasksInput.value = "";
+}
+
+function delTask(element) {
+    element.parentElement.remove();
+    saveTasks(); // FIXED
+}
+
+function saveTasks() {
+    localStorage.setItem("tasks", taskList.innerHTML);
+}
+
+function loadTasks() {
+    taskList.innerHTML = localStorage.getItem("tasks") || ""; // FIXED
+}
+
+loadTasks();
+</script>
+
+</html>
