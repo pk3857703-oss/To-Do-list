@@ -1,2 +1,2 @@
 # To-Do-list
-Simple add remove and save tasks 
+Simple add tasks, remove tasks and save tasks as well.
